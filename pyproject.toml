@@ -23,6 +23,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/jamesls/python-keepassx"
+Documentation = "https://github.com/jamesls/python-keepassx/tree/master/docs"
 
 [project.scripts]
 kp = "keepassx.main:main"

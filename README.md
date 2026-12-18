@@ -52,13 +52,13 @@ $ uv run ruff check .
 
 ## Documentation
 
-Check out the [docs](docs/) and the
-[getting started guide](docs/gettingstarted.rst) for more info.  To build
+Check out the [docs](https://github.com/jamesls/python-keepassx/tree/master/docs) and the
+[getting started guide](https://github.com/jamesls/python-keepassx/blob/master/docs/gettingstarted.rst) for more info.  To build
 them locally:
 
 ```
 $ uv run --group docs sphinx-build -b html docs docs/_build/html
 ```
 
-Check out the [changelog](docs/index.rst#changelog) to see what's in the
+Check out the [changelog](https://github.com/jamesls/python-keepassx/blob/master/docs/index.rst#changelog) to see what's in the
 latest release.
