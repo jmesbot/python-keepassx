@@ -133,7 +133,7 @@ Changelog
 Unreleased
 ----------
 
-* [feature] Require Python 3.14 or higher; drop Python 2 support.
+* [feature] Require Python 3.14 or higher; drop support for older versions.
 * [feature] Replace the unmaintained ``pycrypto`` with ``pycryptodome`` and drop
   the ``six`` dependency.
 * [feature] Package with ``pyproject.toml`` and manage development with ``uv``.
