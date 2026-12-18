@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 import guzzle_sphinx_theme
 
 extensions = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode',
@@ -15,8 +13,8 @@ source_suffix = '.rst'
 master_doc = 'index'
 
 # General information about the project.
-project = u'keepassx'
-copyright = u'2013, James Saryerwinnie'
+project = 'keepassx'
+copyright = '2013, James Saryerwinnie'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -47,8 +45,8 @@ htmlhelp_basename = 'keepassxdoc'
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    ('index', 'keepassx', u'keepassx Documentation',
-     [u'James Saryerwinnie'], 1)
+    ('index', 'keepassx', 'keepassx Documentation',
+     ['James Saryerwinnie'], 1)
 ]
 
 

@@ -94,7 +94,7 @@ Yes.  This project is different because it has:
 * A simple, straightforward API.
 * Full support for key files.
 * Both a command line interface and a python API.
-* Support for python 2.7, 3.3, and 3.4 (and higher).
+* Support for python 3.14 (and higher).
 * High test coverage
 * Thorough documentation.
 
@@ -129,6 +129,14 @@ Table of Contents
 =========
 Changelog
 =========
+
+Unreleased
+----------
+
+* [feature] Require Python 3.14 or higher; drop support for older versions.
+* [feature] Replace the unmaintained ``pycrypto`` with ``pycryptodome`` and drop
+  the ``six`` dependency.
+* [feature] Package with ``pyproject.toml`` and manage development with ``uv``.
 
 0.1.0
 -----

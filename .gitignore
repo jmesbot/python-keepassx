@@ -1,3 +1,7 @@
 keepassx.egg-info/
 _build/
 .cache
+.venv/
+dist/
+__pycache__/
+.coverage
