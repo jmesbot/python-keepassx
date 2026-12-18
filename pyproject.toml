@@ -1,8 +1,8 @@
 [project]
 name = "keepassx"
-dynamic = ["version"]
+version = "0.1.0"
 description = "Python API and CLI for KeePassX"
-readme = "README.rst"
+readme = "README.md"
 license = "GPL-2.0-or-later"
 license-files = ["COPYING"]
 authors = [{ name = "James Saryerwinnie", email = "js@jamesls.com" }]
@@ -23,7 +23,6 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/jamesls/python-keepassx"
-Documentation = "https://keepassx.readthedocs.org/"
 
 [project.scripts]
 kp = "keepassx.main:main"
@@ -40,14 +39,13 @@ docs = [
 ]
 
 [build-system]
-requires = ["hatchling>=1.27"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
 
-[tool.hatch.version]
-path = "keepassx/__init__.py"
-
-[tool.hatch.build.targets.sdist]
-include = ["keepassx", "tests", "misc", "docs", "COPYING", "README.rst"]
+[tool.uv.build-backend]
+module-root = ""
+source-include = ["tests/**", "misc/**", "docs/**"]
+source-exclude = ["docs/_build"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
