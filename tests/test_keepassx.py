@@ -186,14 +186,14 @@ class TestKeepassX(unittest.TestCase):
                             'Backup')
 
     def test_master_password_latin1(self):
-        password = u"\u00f6\u00e4\u00fc\u00df"
+        password = "\u00f6\u00e4\u00fc\u00df"
         kdb_contents = open_data_file('password-latin1.kdb').read()
         db = Database(kdb_contents, encode_password(password))
         self.assertEqual(len(db.groups), 2)
 
     def test_master_password_unicode(self):
         kdb_contents = open_data_file('password-unicode.kdb').read()
-        db = Database(kdb_contents, encode_password(u'password\u2713'))
+        db = Database(kdb_contents, encode_password('password\u2713'))
         # Verify we can read anything from the db.
         self.assertEqual(len(db.groups), 2)
 
@@ -203,13 +203,13 @@ class TestEncodePassword(unittest.TestCase):
         self.assertEqual(encode_password('foo'), b'foo')
 
     def test_encode_cp1252_compatible_chars(self):
-        self.assertEqual(encode_password(u"\u00f6"), b'\xf6')
+        self.assertEqual(encode_password("\u00f6"), b'\xf6')
 
     def test_non_cp1252_compatible_chars_replaced(self):
-        self.assertEqual(encode_password(u"\u2713"), b'?')
+        self.assertEqual(encode_password("\u2713"), b'?')
         # And to show you how terrible keepass's encoding
         # is:
-        self.assertEqual(encode_password(u"\u2714"), b'?')
+        self.assertEqual(encode_password("\u2714"), b'?')
         # Or in other words:
-        self.assertEqual(encode_password(u"\u2714"),
-                         encode_password(u"\u2713"))
+        self.assertEqual(encode_password("\u2714"),
+                         encode_password("\u2713"))

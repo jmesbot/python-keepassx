@@ -15,7 +15,7 @@ def get_clipboard():
     return platform_clipboard
 
 
-class ClipBoard(object):
+class ClipBoard:
     COPY_PROCESS = []
 
     def copy(self, text):

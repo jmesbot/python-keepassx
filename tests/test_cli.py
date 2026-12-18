@@ -9,9 +9,9 @@ import os
 import sys
 import time
 import unittest
-import mock
+from unittest import mock
 from contextlib import contextmanager
-from six import StringIO
+from io import StringIO
 
 from keepassx.main import main
 from keepassx.main import CONFIG_FILENAME

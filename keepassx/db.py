@@ -7,14 +7,8 @@ import difflib
 from pprint import pformat
 
 from Crypto.Cipher import AES
-from six.moves import xrange
-from six import integer_types
 
 
-if sys.version_info[0] == 2:
-    TEXT_TYPE = unicode
-else:
-    TEXT_TYPE = str
 SYSTEM_USER_UUID = '00000000000000000000000000000000'
 # It's worth noting that keepassx has logic to try
 # encoding the password as both latin1 and utf-8
@@ -36,7 +30,7 @@ def encode_password(password):
     # keepassx uses cp1252 encoding for its password
     # so we need to ensure that the password is encoded
     # as this.
-    if not isinstance(password, TEXT_TYPE):
+    if not isinstance(password, str):
         # We'll need to decode back into text and then
         # encode to bytes.
         # First we need to try to get the encoding from stdin,
@@ -50,7 +44,7 @@ def encode_password(password):
     return password.encode(KP_PASSWORD_ENCODING, 'replace')
 
 
-class Header(object):
+class Header:
     """Header information for the keepass database.
 
     From the KeePass doc::
@@ -143,7 +137,7 @@ class Header(object):
         return pformat(self.__dict__)
 
 
-class Database(object):
+class Database:
     """Database representing a KDB file."""
     def __init__(self, contents, password=None, key_file_contents=None):
         self.metadata = Header(contents[:Header.HEADER_SIZE])
@@ -165,9 +159,6 @@ class Database(object):
         decryptor = AES.new(key, AES.MODE_CBC, iv)
         payload = decryptor.decrypt(payload)
         extra = payload[-1]
-        if not isinstance(payload[-1], integer_types):
-            # Python 2.
-            extra = ord(extra)
         payload = payload[:len(payload)-extra]
         if self.metadata.contents_hash != hashlib.sha256(payload).digest():
             raise InvalidPasswordError(
@@ -199,7 +190,7 @@ class Database(object):
                 key = hashlib.sha256(key + file_key_hash).digest()
 
         cipher = AES.new(seed2, AES.MODE_ECB)
-        for i in xrange(num_rounds):
+        for i in range(num_rounds):
             key = cipher.encrypt(key)
         key = hashlib.sha256(key).digest()
         return hashlib.sha256(seed1 + key).digest()
@@ -230,7 +221,7 @@ class Database(object):
             0xFFFF: (None, None),
             }
         groups = []
-        for _ in xrange(self.metadata.num_groups):
+        for _ in range(self.metadata.num_groups):
             group = Group()
             while True:
                 # The payload has a structure of
@@ -280,7 +271,7 @@ class Database(object):
         }
         i = 0
         entries = []
-        for _ in xrange(self.metadata.num_entries):
+        for _ in range(self.metadata.num_entries):
             entry = Entry()
             while True:
                 # The payload has a structure of
@@ -391,7 +382,7 @@ class Database(object):
         return False
 
 
-class Group(object):
+class Group:
     """The group associated with an entry."""
     def __init__(self):
         self.ignored = None
@@ -406,7 +397,7 @@ class Group(object):
             self.groupid, self.group_name)
 
 
-class Entry(object):
+class Entry:
     """A password entry in a KDB file."""
     def __init__(self):
         self.ignored = None
@@ -434,13 +425,13 @@ class Entry(object):
             self.uuid, self.title)
 
 
-class BaseType(object):
+class BaseType:
     @staticmethod
     def decode(payload):
         return payload
 
 
-class UUIDType(object):
+class UUIDType:
     @staticmethod
     def decode(payload):
         return binascii.b2a_hex(payload).decode('utf-8').replace('\0', '')

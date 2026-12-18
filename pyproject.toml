@@ -1,0 +1,59 @@
+[project]
+name = "keepassx"
+dynamic = ["version"]
+description = "Python API and CLI for KeePassX"
+readme = "README.rst"
+license = "GPL-2.0-or-later"
+license-files = ["COPYING"]
+authors = [{ name = "James Saryerwinnie", email = "js@jamesls.com" }]
+keywords = ["keepassx"]
+requires-python = ">=3.14"
+dependencies = [
+    "pycryptodome>=4.8.0",
+    "PyYAML>=6.0.5",
+    "prettytable>=3.19.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/jamesls/python-keepassx"
+Documentation = "https://keepassx.readthedocs.org/"
+
+[project.scripts]
+kp = "keepassx.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+docs = [
+    "sphinx>=9.2.0",
+    "guzzle-sphinx-theme>=0.7.11",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "keepassx/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["keepassx", "tests", "misc", "docs", "COPYING", "README.rst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+select = ["E", "W", "F"]

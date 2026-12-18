@@ -2,7 +2,7 @@
 
 import unittest
 
-import mock
+from unittest import mock
 
 from keepassx import clipboard
 
@@ -37,7 +37,7 @@ class TestClipboard(unittest.TestCase):
             mock_copy.assert_called_with('foo')
 
     def test_binary_written_to_stdin(self):
-        unicode_password = u'\u2713'
+        unicode_password = '\u2713'
         copier = clipboard.OSXClipBoard()
         with mock.patch('subprocess.Popen') as popen:
             popen.return_value.returncode = 0

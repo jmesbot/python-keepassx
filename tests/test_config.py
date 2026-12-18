@@ -2,7 +2,7 @@ import unittest
 import tempfile
 import yaml
 
-import mock
+from unittest import mock
 
 from keepassx.main import merge_config_file_values
 from keepassx.main import create_parser
